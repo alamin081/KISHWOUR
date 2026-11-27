@@ -1,9 +1,11 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { AuthError } from "next-auth";
 
 import { signIn, signOut } from "@/lib/auth/config";
+import { isHostedVercelEnv, sanitizeRedirectPath } from "@/lib/auth/redirect";
 
 // Simple per-instance throttle against password guessing (serverless instances are short-lived,
 // so this is a speed bump, not a guarantee).
@@ -22,13 +24,23 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
     return { error: "Too many sign-in attempts. Please wait 15 minutes and try again." };
   }
 
+  const rawRedirectTo = formData.get("redirectTo");
+  const safeRedirectTo = sanitizeRedirectPath(
+    typeof rawRedirectTo === "string" ? rawRedirectTo : undefined,
+    "/admin",
+  );
+  const destination =
+    safeRedirectTo === "/admin" || safeRedirectTo.startsWith("/admin/")
+      ? safeRedirectTo
+      : "/admin";
+
   try {
     await signIn("credentials", {
       email: String(formData.get("email") ?? ""),
       password: String(formData.get("password") ?? ""),
-      redirectTo: "/admin",
+      redirectTo: destination,
+      redirect: false,
     });
-    return {};
   } catch (error) {
     if (error instanceof AuthError) {
       const current =
@@ -36,10 +48,25 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
       attempts.set(ip, { count: current.count + 1, until: current.until });
       return { error: "Incorrect email or password." };
     }
-    throw error; // NEXT_REDIRECT on success must propagate
+    throw error;
   }
+
+  // Use a relative Next.js redirect so the browser always stays on the current origin
+  // (never an absolute host derived from misconfigured env vars).
+  redirect(destination);
 }
 
 export async function logout(): Promise<void> {
-  await signOut({ redirectTo: "/admin/login" });
+  await signOut({ redirect: false });
+
+  // On HTTPS Vercel deployments, also clear any legacy non-__Secure session cookie
+  // that may have been issued before AUTH_URL was fixed.
+  if (isHostedVercelEnv()) {
+    const cookieJar = await cookies();
+    if (cookieJar.get("authjs.session-token")?.value) {
+      cookieJar.delete("authjs.session-token");
+    }
+  }
+
+  redirect("/admin/login");
 }

@@ -11,15 +11,45 @@ import { z } from "zod";
  *     `NEXT_PUBLIC_VERCEL_URL`), so Staging/Preview builds never fall back to localhost.
  *  3. `"http://localhost:3000"` for local development when unset.
  */
-function resolveSiteUrl(): string | undefined {
-  if (process.env.NEXT_PUBLIC_SITE_URL) {
-    return process.env.NEXT_PUBLIC_SITE_URL;
+function isLocalhostUrl(value: string): boolean {
+  try {
+    const { hostname } = new URL(value.trim());
+    const lower = hostname.toLowerCase();
+    return (
+      lower === "localhost" ||
+      lower === "127.0.0.1" ||
+      lower === "0.0.0.0" ||
+      lower === "::1" ||
+      lower === "[::1]" ||
+      lower.endsWith(".localhost")
+    );
+  } catch {
+    return false;
   }
+}
+
+function resolveSiteUrl(): string | undefined {
+  const vercelEnv = process.env.NEXT_PUBLIC_VERCEL_ENV || process.env.VERCEL_ENV;
+  const isHostedVercel =
+    vercelEnv === "production" ||
+    vercelEnv === "preview" ||
+    (Boolean(process.env.VERCEL) && vercelEnv !== "development");
+
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit && !(isHostedVercel && isLocalhostUrl(explicit))) {
+    return explicit;
+  }
+
   const vercelHost =
-    process.env.NEXT_PUBLIC_VERCEL_BRANCH_URL ||
-    process.env.NEXT_PUBLIC_VERCEL_URL ||
-    process.env.VERCEL_BRANCH_URL ||
-    process.env.VERCEL_URL;
+    vercelEnv === "production"
+      ? process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ||
+        process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+        process.env.NEXT_PUBLIC_VERCEL_URL ||
+        process.env.VERCEL_URL
+      : process.env.NEXT_PUBLIC_VERCEL_BRANCH_URL ||
+        process.env.NEXT_PUBLIC_VERCEL_URL ||
+        process.env.VERCEL_BRANCH_URL ||
+        process.env.VERCEL_URL;
   if (vercelHost) {
     return vercelHost.startsWith("http") ? vercelHost : `https://${vercelHost}`;
   }

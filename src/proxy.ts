@@ -6,11 +6,20 @@ import { type NextRequest, NextResponse } from "next/server";
  * (src/lib/auth/session.ts).
  */
 export function proxy(request: NextRequest) {
-  const hasSession =
-    request.cookies.has("authjs.session-token") ||
-    request.cookies.has("__Secure-authjs.session-token");
+  const hasSession = request.cookies
+    .getAll()
+    .some(
+      (c) =>
+        Boolean(c.value) &&
+        (c.name === "authjs.session-token" ||
+          c.name === "__Secure-authjs.session-token" ||
+          c.name.startsWith("authjs.session-token.") ||
+          c.name.startsWith("__Secure-authjs.session-token.")),
+    );
   if (!hasSession) {
-    const url = new URL("/admin/login", request.url);
+    const url = request.nextUrl.clone();
+    url.pathname = "/admin/login";
+    url.search = "";
     return NextResponse.redirect(url);
   }
   return NextResponse.next();

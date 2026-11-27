@@ -6,6 +6,9 @@ import { db } from "@/lib/db";
 
 import { verifyPassword } from "./password";
 import { isStaffRole, type StaffRole } from "./permissions";
+import { resolveSafeAuthRedirect, sanitizeVercelAuthEnv } from "./redirect";
+
+sanitizeVercelAuthEnv();
 
 declare module "next-auth" {
   interface Session {
@@ -68,6 +71,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
+    redirect({ url, baseUrl }) {
+      return resolveSafeAuthRedirect(url, baseUrl);
+    },
     jwt({ token, user }) {
       if (user?.id) {
         token.sub = user.id;
