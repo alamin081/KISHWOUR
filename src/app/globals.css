@@ -16,13 +16,15 @@
 
 :root {
   /* Brand palette */
-  --brand-forest: #176b43;
-  --brand-forest-deep: #0f4d30;
+  --brand-forest: #174b32;
+  --brand-forest-deep: #103b29;
   --brand-beige: #e9dfc9;
-  --brand-warm-white: #f8f6f0;
+  --brand-jute-beige: #d9c5a2;
+  --brand-gold: #b89a52;
+  --brand-warm-white: #f8f6ef;
   --brand-jute: #a66e43;
   --brand-jute-deep: #7f5230;
-  --brand-charcoal: #292b25;
+  --brand-charcoal: #292923;
 
   /* Semantic tokens (shadcn/ui) */
   --radius: 0.5rem;
@@ -55,6 +57,8 @@
   --color-forest: var(--brand-forest);
   --color-forest-deep: var(--brand-forest-deep);
   --color-beige: var(--brand-beige);
+  --color-jute-beige: var(--brand-jute-beige);
+  --color-gold: var(--brand-gold);
   --color-warm-white: var(--brand-warm-white);
   --color-jute: var(--brand-jute);
   --color-jute-deep: var(--brand-jute-deep);

@@ -24,9 +24,9 @@ function isActive(pathname: string, href: string) {
 }
 
 const linkBase =
-  "relative inline-flex h-10 items-center px-3 text-sm font-medium text-charcoal/85 transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 rounded-md";
+  "relative inline-flex h-10 items-center px-2.5 xl:px-3.5 text-[0.9rem] font-medium text-charcoal/85 transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 rounded-md";
 const activeUnderline =
-  "after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:bg-forest text-forest";
+  "after:absolute after:inset-x-2.5 xl:after:inset-x-3.5 after:bottom-1 after:h-[2px] after:rounded-full after:bg-forest font-semibold text-forest";
 
 /** Desktop navigation with a "Products" mega menu listing categories. */
 export function DesktopNav({ categories }: { categories: NavCategory[] }) {
@@ -34,14 +34,14 @@ export function DesktopNav({ categories }: { categories: NavCategory[] }) {
 
   return (
     <NavigationMenu aria-label="Main">
-      <NavigationMenuList className="gap-0.5">
+      <NavigationMenuList className="gap-0.5 xl:gap-1">
         {mainNav.map((item) =>
           item.href === routes.products ? (
             <NavigationMenuItem key={item.href}>
               <NavigationMenuTrigger
                 className={cn(
-                  "h-10 bg-transparent px-3 text-charcoal/85 hover:bg-transparent hover:text-forest focus:bg-transparent data-[state=open]:bg-transparent data-[state=open]:text-forest",
-                  isActive(pathname, item.href) && "text-forest",
+                  "h-10 bg-transparent px-2.5 text-[0.9rem] font-medium text-charcoal/85 hover:bg-transparent hover:text-forest focus:bg-transparent data-[state=open]:bg-transparent data-[state=open]:text-forest xl:px-3.5",
+                  isActive(pathname, item.href) && "font-semibold text-forest",
                 )}
               >
                 {item.title}
