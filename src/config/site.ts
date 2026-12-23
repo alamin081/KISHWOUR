@@ -20,6 +20,12 @@ export const siteConfig = {
     height: 584,
     alt: "Kishwour — Made in Bangladesh",
   },
+  ovalLogo: {
+    src: "/brand/kishwour-oval-logo.png",
+    width: 1183,
+    height: 1183,
+    alt: "Kishwour Enterprise — Crafted with Heritage",
+  },
   contact: {
     email: undefined as string | undefined,
     phone: undefined as string | undefined,

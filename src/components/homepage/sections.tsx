@@ -2,6 +2,7 @@ import {
   ArrowRight,
   Boxes,
   Check,
+  Globe,
   Handshake,
   Leaf,
   Mail,
@@ -12,6 +13,7 @@ import {
   Scissors,
   Sprout,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { CategoryCard } from "@/components/products/category-card";
@@ -61,9 +63,7 @@ const craftIcons = [Scissors, Palette, Leaf];
 
 /** Adapts a stored image to the `MediaSlot` shape; `null` renders the labelled placeholder. */
 function slotImage(image: HomepageImage | null): MediaSlotImage | undefined {
-  return image
-    ? { src: image.url, alt: image.alt, display: image.display }
-    : undefined;
+  return image ? { src: image.url, alt: image.alt, display: image.display } : undefined;
 }
 
 function Eyebrow({ children, tone }: { children: string; tone?: "light" }) {
@@ -94,42 +94,151 @@ function PreviewNotice({ title, description }: { title: string; description: str
   );
 }
 
+/** Minimal woven-texture icon for the hero brand-value strip. */
+function WeaveIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M12 3 21 12 12 21 3 12Z" />
+      <path d="M7.5 7.5 16.5 16.5" />
+      <path d="M16.5 7.5 7.5 16.5" />
+      <path d="M12 3v18" />
+      <path d="M3 12h18" />
+    </svg>
+  );
+}
+
+/** Minimal silhouette of Bangladesh for the "Proudly Bangladeshi" brand value. */
+function BangladeshIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M7.8 2.2c.6-.1 1.4.4 2 .9.6.5 1.3.4 2.1.6.7.2 1.2.9 1.9 1.1.8.3 1.8.1 2.5.6.6.4.6 1.2 1 1.8.4.5 1.2.6 1.5 1.2.3.7-.4 1.4-.7 2-.3.7-.1 1.5-.6 2.1-.5.6-1.5.5-2 1.1-.4.5-.2 1.3-.1 2 .1.8.5 1.6.6 2.4.1.9.1 2-.5 2.7-.4.4-1.1.4-1.4-.1-.4-.6-.3-1.4-.6-2.1-.3-.7-.8-1.4-1.4-1.7-.7-.3-1.5.1-2.2-.1-.7-.2-1.1-.9-1.7-1.2-.7-.3-1.6-.1-2.1-.7-.5-.6-.1-1.5-.3-2.2-.2-.8-.9-1.4-1-2.2-.1-.8.4-1.5.5-2.3.1-.8-.3-1.7.1-2.4.4-.6 1.2-.7 1.7-1.3.4-.5.4-1.5 1.1-1.9Z" />
+    </svg>
+  );
+}
+
+const HERO_VALUES = [
+  { label: "Handmade with Care", icon: Leaf },
+  { label: "Premium Quality", icon: WeaveIcon },
+  { label: "Sustainable Choice", icon: Globe },
+  { label: "Proudly Bangladeshi", icon: BangladeshIcon },
+] as const;
+
 export function HeroSection({ content, preview }: SectionProps<"hero">) {
   return (
-    <section className="container-page grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-20">
-      <div>
-        {content.eyebrow ? (
-          <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-jute-deep uppercase">
-            {content.eyebrow}
-          </p>
-        ) : null}
-        <h1 className="text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
-          {content.title}
-        </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-          {content.subtitle}
-        </p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <Button asChild size="lg">
-            <Link href={routes.products}>
-              {content.primaryCtaLabel} <ArrowRight aria-hidden />
-            </Link>
-          </Button>
-          {content.secondaryCtaLabel ? (
-            <Button asChild size="lg" variant="secondary">
-              <Link href={routes.wholesale}>
-                <Handshake aria-hidden /> {content.secondaryCtaLabel}
-              </Link>
-            </Button>
-          ) : null}
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#fbf9f4] via-warm-white to-[#f2ece0]">
+      <div className="relative z-10 container-page py-9 sm:py-12 lg:py-11 xl:py-12">
+        <div className="grid items-center gap-9 lg:min-h-[510px] lg:grid-cols-[48fr_52fr] lg:gap-10 xl:min-h-[550px] xl:gap-12">
+          {/* Left column: Brand Introduction */}
+          <div className="flex flex-col justify-center">
+            {content.eyebrow ? (
+              <div className="mb-5 flex items-center gap-3 sm:mb-6">
+                <span aria-hidden className="h-px w-7 bg-gold/75 sm:w-9" />
+                <span className="inline-flex items-center rounded-full border border-gold/80 bg-[#fbf9f4]/90 px-4 py-1 text-[0.7rem] font-semibold tracking-[0.18em] text-forest uppercase sm:text-xs">
+                  {content.eyebrow}
+                </span>
+                <span aria-hidden className="h-px w-7 bg-gold/75 sm:w-9" />
+              </div>
+            ) : null}
+
+            <h1 className="max-w-[19ch] font-serif text-[2.15rem] leading-[1.09] font-medium tracking-[-0.02em] text-forest sm:text-5xl lg:text-[2.85rem] xl:text-[3.3rem]">
+              {content.title}
+            </h1>
+
+            <p className="mt-5 max-w-[31rem] text-base leading-[1.65] text-charcoal/85 sm:text-[1.05rem]">
+              {content.subtitle}
+            </p>
+
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+              <Button
+                asChild
+                size="lg"
+                className="group h-12 rounded-lg bg-forest px-6 text-[0.95rem] font-medium text-warm-white shadow-xs transition-all duration-200 hover:bg-forest-deep"
+              >
+                <Link href={routes.products}>
+                  {content.primaryCtaLabel}
+                  <ArrowRight
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </Link>
+              </Button>
+              {content.secondaryCtaLabel ? (
+                <Button
+                  asChild
+                  size="lg"
+                  variant="secondary"
+                  className="h-12 rounded-lg border border-forest/75 bg-warm-white/60 px-6 text-[0.95rem] font-medium text-forest transition-colors duration-200 hover:border-forest hover:bg-forest hover:text-warm-white"
+                >
+                  <Link href={routes.wholesale}>
+                    <Handshake className="size-4" aria-hidden />
+                    {content.secondaryCtaLabel}
+                  </Link>
+                </Button>
+              ) : null}
+            </div>
+
+            {/* Subtle brand-value strip */}
+            <ul
+              aria-label="Brand values"
+              className="mt-8 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-gold/25 pt-6 sm:mt-10 sm:grid-cols-4 sm:gap-0 sm:border-t-0 sm:pt-0"
+            >
+              {HERO_VALUES.map(({ label, icon: Icon }, index) => (
+                <li
+                  key={label}
+                  className={cn(
+                    "flex items-center gap-2 text-charcoal/85 sm:px-3 sm:first:pl-0 sm:last:pr-0",
+                    index > 0 && "sm:border-l sm:border-charcoal/20",
+                  )}
+                >
+                  <Icon className="size-[1.1rem] shrink-0 text-forest" aria-hidden />
+                  <span className="text-[0.75rem] leading-[1.25] font-medium">
+                    {label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Right column: Premium Studio Product Photography */}
+          <div className="relative">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-beige/40 shadow-[0_22px_50px_-24px_rgba(23,75,50,0.22)] ring-1 ring-gold/30">
+              <Image
+                src="/images/hero-craft-showcase.jpg"
+                alt="Handcrafted Bangladeshi natural jute tote bags, braided storage baskets, round jute placemat, and embroidered jute espadrilles"
+                fill
+                priority={!preview}
+                sizes="(min-width: 1280px) 640px, (min-width: 1024px) 52vw, 100vw"
+                className="object-cover object-center"
+              />
+            </div>
+          </div>
         </div>
       </div>
-      <MediaSlot
-        image={slotImage(content.image)}
-        label="Lifestyle photography"
-        priority={!preview}
-        className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]"
-      />
+
+      {/* Subtle sweeping forest-green & antique-gold bottom accent inspired by the brand reference */}
+      <div
+        aria-hidden
+        className="pointer-events-none relative -mt-3 h-7 w-full sm:h-9 lg:-mt-4 lg:h-11"
+      >
+        <svg viewBox="0 0 1440 56" preserveAspectRatio="none" className="size-full">
+          <path d="M0,18 C340,56 960,52 1440,6 L1440,56 L0,56 Z" fill="#174B32" />
+          <path
+            d="M0,16 C340,54 960,50 1440,4"
+            fill="none"
+            stroke="#B89A52"
+            strokeWidth="3"
+          />
+        </svg>
+      </div>
     </section>
   );
 }

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-import { BrandLogo } from "@/components/shared/brand-logo";
+import { EnterpriseBrandLockup } from "@/components/shared/brand-logo";
 import {
   Accordion,
   AccordionContent,
@@ -62,7 +62,7 @@ export function MobileNav({ categories, alibabaStoreUrl, tagline }: MobileNavPro
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <SheetDescription className="sr-only">Site navigation</SheetDescription>
           <div onClick={close}>
-            <BrandLogo height={36} asHomeLink />
+            <EnterpriseBrandLockup logoSize={42} asHomeLink compact />
           </div>
         </SheetHeader>
 

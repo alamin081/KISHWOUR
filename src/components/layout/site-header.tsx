@@ -1,7 +1,7 @@
 import { ExternalLink, MessageSquareQuote } from "lucide-react";
 import Link from "next/link";
 
-import { BrandLogo } from "@/components/shared/brand-logo";
+import { EnterpriseBrandLockup } from "@/components/shared/brand-logo";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/config/site";
 import { getSiteSettings } from "@/features/settings/queries";
@@ -23,9 +23,9 @@ type SiteHeaderProps = {
 };
 
 /**
- * Site header. Layout: logo (left) · navigation with Products mega menu (centre, ≥1280px) ·
- * Search, Request a Quote, Alibaba Store (right). Below 1280px navigation moves into a
- * slide-in mobile menu.
+ * Site header. Layout: Kishwour Enterprise oval logo lockup (left) · navigation with
+ * Products mega menu (centre, ≥1024px) · Search, Request a Quote, Alibaba Store (right).
+ * Below 1024px navigation moves into a slide-in mobile menu.
  */
 export async function SiteHeader({
   categories,
@@ -43,24 +43,40 @@ export async function SiteHeader({
       ) : null}
       <header
         className={cn(
-          "z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85",
+          "z-40 border-b border-gold/30 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90",
           sticky && "sticky top-0",
         )}
       >
-        <div className="container-page flex h-16 items-center gap-4 lg:h-20">
-          <div className="flex flex-1 items-center xl:flex-none">
-            <BrandLogo height={40} priority asHomeLink />
+        <div className="container-page flex h-[4.5rem] items-center justify-between gap-3 lg:h-[5.25rem] lg:gap-6">
+          <div className="flex shrink-0 items-center">
+            <EnterpriseBrandLockup
+              logoSize={44}
+              priority
+              asHomeLink
+              compact
+              className="sm:hidden"
+            />
+            <EnterpriseBrandLockup
+              logoSize={54}
+              priority
+              asHomeLink
+              className="hidden sm:inline-flex"
+            />
           </div>
 
-          <div className="hidden flex-1 justify-center xl:flex">
+          <div className="hidden flex-1 justify-center lg:flex">
             <DesktopNav categories={categories} />
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <HeaderSearch />
-            <Button asChild size="sm" className="hidden sm:inline-flex">
+            <Button
+              asChild
+              size="sm"
+              className="hidden h-10 rounded-lg bg-forest px-4 text-sm font-medium text-warm-white shadow-xs transition-colors hover:bg-forest-deep sm:inline-flex"
+            >
               <Link href={routes.requestQuote}>
-                <MessageSquareQuote aria-hidden /> Request a Quote
+                <MessageSquareQuote className="size-4" aria-hidden /> Request a Quote
               </Link>
             </Button>
             {alibabaStoreUrl ? (
@@ -68,14 +84,14 @@ export async function SiteHeader({
                 asChild
                 size="sm"
                 variant="secondary"
-                className="hidden xl:inline-flex"
+                className="hidden h-10 rounded-lg xl:inline-flex"
               >
                 <a href={alibabaStoreUrl} target="_blank" rel="noopener noreferrer">
                   Alibaba Store <ExternalLink aria-hidden />
                 </a>
               </Button>
             ) : null}
-            <div className="xl:hidden">
+            <div className="lg:hidden">
               <MobileNav
                 categories={categories}
                 alibabaStoreUrl={alibabaStoreUrl}
